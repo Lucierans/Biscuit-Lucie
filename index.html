@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta name="google-site-verification" content="_5BGjLFRcO6bcSeCAQ54pHmB5Ucs8JVfH7ZR-gKrXuY">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stel jouw eigen koekjesbox samen bij Biscuit Lucie. Met liefde gebakken!">
+  <title>Biscuit Lucie – Goût d’amour ♡</title>
+
+  <style>
+    :root {
+      --cream: #FBF8F3;
+      --beige: #EEE3D5;
+      --pink: #E9B99F;
+      --dark: #4A3027;
+      --accent: #B76E79;
+      --light-pink: #FBE8E8;
+      --white: #FFFFFF;
+      --shadow: 0 8px 25px rgba(74,48,39,.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251,248,243,.97);
+      border-bottom: 1px solid var(--beige);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      color: var(--dark);
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: .9rem; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      padding: 100px 7%;
+      background: linear-gradient(120deg, #FBE8E8, #FBF8F3);
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      margin: 12px 0;
+      font-weight: normal;
+    }
+    .hero .tagline {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p { max-width: 470px; margin-bottom: 25px; }
+    .button {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 30px;
+      border: none;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .2s;
+    }
+    .primary { background: var(--dark); color: white; }
+    .primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .secondary { background: var(--light-pink); color: var(--dark); }
+    .section { max-width: 1150px; margin: auto; padding: 70px 6%; }
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: normal;
+      margin: 0 0 12px;
+    }
+    .section-intro { margin-bottom: 30px; max-width: 650px; }
+    .cookie-grid, .price-grid, .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--beige);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .cookie-card { text-align: center; }
+    .cookie-emoji { font-size: 3rem; }
+    .card h3 { font-family: Georgia, serif; font-weight: normal; font-size: 1.3rem; }
+    .price { font-family: Georgia, serif; font-size: 2rem; color: var(--accent); }
+    .builder { background: #F7EDE8; border-radius: 25px; padding: 28px; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-weight: bold; margin-bottom: 7px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #DCC8BC;
+      border-radius: 12px;
+      background: white;
+      color: var(--dark);
+    }
+    .flavour-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #E5D2C9;
+    }
+    .flavour-name { font-weight: bold; }
+    .flavour-note { display: block; font-size: .85rem; opacity: .7; }
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFF7F7;
+      padding: 6px 10px;
+      border-radius: 35px;
+      border: 1px solid #F0D4D8;
+      flex-shrink: 0;
+    }
+    .counter button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #F2CAD2;
+      color: #854A59;
+      font-size: 1.4rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: .2s;
+    }
+    .counter button:hover:not(:disabled) { background: #E9AEBB; transform: scale(1.08); }
+    .counter button:disabled { opacity: .35; cursor: not-allowed; }
+    .counter span { min-width: 24px; text-align: center; font-size: 1.1rem; font-weight: bold; }
+    .progress-track { height: 12px; background: white; border-radius: 20px; overflow: hidden; margin: 12px 0 22px; }
+    .progress-bar { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+    .summary { background: white; padding: 20px; border-radius: 18px; margin-top: 22px; }
+    .summary-line { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; }
+    .total { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .notice { background: #FFF5E7; border-radius: 15px; padding: 16px; margin: 20px 0; }
+    .contact-box { background: white; padding: 28px; border-radius: 22px; box-shadow: var(--shadow); max-width: 750px; margin: auto; }
+    .small { font-size: .88rem; opacity: .7; }
+    .status-message { display: none; margin-top: 15px; padding: 13px; border-radius: 12px; }
+    .status-message.success { display: block; background: #E7F6E8; color: #235A2C; }
+    .status-message.error { display: block; background: #FFE5E5; color: #8A2525; }
+    footer { text-align: center; background: var(--beige); padding: 35px 20px; }
+
+    @media (max-width: 600px) {
+      .navbar { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .hero { padding: 65px 22px; }
+      .section { padding: 48px 18px; }
+      .flavour-row { align-items: center; }
+      .builder { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+<header class="navbar">
+  <a class="logo" href="#home">Biscuit Lucie ♡</a>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#koekjes">Assortiment</a>
+    <a href="#prijzen">Prijzen</a>
+    <a href="#bestellen">Bestellen</a>
+    <a href="#afhalen">Afhalen</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <span>GOÛT D’AMOUR ♡</span>
+    <h1>Welkom bij<br>Biscuit Lucie</h1>
+    <div class="tagline">Een koekje vol liefde.</div>
+    <p>Ontdek onze heerlijke koekjes en stel jouw eigen favoriete koekjesbox samen.</p>
+    <a href="#bestellen" class="button primary">Ontdek onze koekjes</a>
+  </section>
+
+  <section class="section" id="koekjes">
+    <h2 class="section-title">Ons assortiment</h2>
+    <p class="section-intro">Ontdek onze heerlijke koekjessmaken.</p>
+    <div class="cookie-grid">
+      <article class="card cookie-card"><div class="cookie-emoji">🍪</div><h3>Classic Chocolate Chip</h3><p>Een heerlijke klassieker met chocoladestukjes.</p></article>
+      <article class="card cookie-card"><div class="cookie-emoji">🌈</div><h3>M&amp;M Cookie</h3><p>Een vrolijk koekje met kleurrijke M&amp;M's.</p></article>
+      <article class="card cookie-card"><div class="cookie-emoji">🤎</div><h3>Speculoos Madness</h3><p>Een heerlijke traktatie voor speculoosfans.</p></article>
+      <article class="card cookie-card"><div class="cookie-emoji">🖤</div><h3>Oreo Crunch</h3><p>Een koekje met lekkere stukjes Oreo.</p></article>
+      <article class="card cookie-card"><div class="cookie-emoji">❤️</div><h3>Red Velvet</h3><p>Onze seizoensspecial met witte chocolade.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="prijzen">
+    <h2 class="section-title">Onze prijzen</h2>
+    <p class="section-intro">Kies jouw favoriete formaat.</p>
+    <div class="price-grid">
+      <article class="card"><h3>Mini box</h3><div class="price">€ 3,50</div><p>5 koekjes</p></article>
+      <article class="card"><h3>Classic box</h3><div class="price">€ 7,00</div><p>10 koekjes</p></article>
+      <article class="card"><h3>Big box</h3><div class="price">€ 13,00</div><p>20 koekjes</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="bestellen">
+    <h2 class="section-title">Stel jouw box samen ♡</h2>
+    <p class="section-intro">Mix en match jouw favoriete smaken!</p>
+    <div class="builder">
+      <div class="field">
+        <label for="box-size">1. Kies jouw boxgrootte</label>
+        <select id="box-size">
+          <option value="5">5 koekjes — € 3,50</option>
+          <option value="10">10 koekjes — € 7,00</option>
+          <option value="20">20 koekjes — € 13,00</option>
+        </select>
+      </div>
+      <h3>2. Kies jouw smaken</h3>
+      <p id="cookie-progress">Je hebt 0 van de 5 koekjes gekozen.</p>
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+      <div id="flavour-list"></div>
+      <div class="summary">
+        <div class="summary-line"><span>Gekozen koekjes</span><strong id="chosen-count">0 / 5</strong></div>
+        <div class="summary-line"><span>Prijs</span><span class="total" id="box-price">€ 3,50</span></div>
+        <p id="selection-message" class="small">Kies jouw favoriete smaken.</p>
+        <div class="button-row">
+          <button class="button primary" id="add-box" disabled>Voeg toe aan winkelmandje</button>
+          <button class="button secondary" id="reset-box">Opnieuw kiezen</button>
+        </div>
+      </div>
+      <div class="summary" id="cart-area">
+        <h3>Jouw winkelmandje 🛒</h3>
+        <div id="cart-items"><p class="small">Je winkelmandje is nog leeg.</p></div>
+        <div class="summary-line"><strong>Totaal</strong><strong class="total" id="cart-total">€ 0,00</strong></div>
+      </div>
+    </div>
+
+    <div class="contact-box" style="margin-top:30px">
+      <h3>3. Rond je bestelling af</h3>
+      <div class="notice">📍 Afhalen in Herent<br>🕙 Afhalen tussen 10.00 en 11.00 uur<br>💶 Betalen gebeurt contant bij het afhalen.</div>
+      <form id="order-form" action="https://formspree.io/f/mbggdrqn" method="POST">
+        <input type="hidden" name="type" value="Koekjesbestelling">
+        <input type="hidden" name="bestelling" id="order-details">
+        <input type="hidden" name="totaal" id="order-total">
+        <div class="field"><label for="customer-name">Je naam *</label><input id="customer-name" name="naam" required></div>
+        <div class="field"><label for="customer-email">Je e-mailadres *</label><input id="customer-email" name="email" type="email" required></div>
+        <div class="field">
+          <label for="pickup-date">Afhaaldatum *</label>
+          <select id="pickup-date" name="afhaaldatum" required>
+            <option value="">Kies een datum</option>
+            <option value="10/01/2027">10 januari 2027</option>
+            <option value="24/01/2027">24 januari 2027</option>
+            <option value="07/02/2027">7 februari 2027</option>
+            <option value="21/02/2027">21 februari 2027</option>
+            <option value="07/03/2027">7 maart 2027</option>
+          </select>
+        </div>
+        <div class="field"><label for="order-note">Opmerkingen (optioneel)</label><textarea id="order-note" name="opmerkingen" rows="3"></textarea></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:normal"><input type="checkbox" id="confirm-order" required style="width:auto;margin-top:6px">Ik controleer mijn bestelling en betaal contant bij het afhalen.</label>
+        <div class="button-row"><button type="submit" class="button primary" id="submit-order">Bestelling versturen ♡</button></div>
+        <div id="order-status" class="status-message" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="afhalen">
+    <h2 class="section-title">Afhalen</h2>
+    <div class="info-grid">
+      <article class="card"><h3>📍 Locatie</h3><p>Herent</p></article>
+      <article class="card"><h3>🕙 Tijdstip</h3><p>Tussen 10.00 en 11.00 uur op de gekozen afhaaldatum.</p></article>
+      <article class="card"><h3>💶 Betaling</h3><p>Contant bij het afhalen.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-intro">Heb je een vraag? Stuur ons gerust een berichtje!</p>
+    <div class="contact-box">
+      <p><strong>E-mail:</strong> <a href="mailto:lucierans@gmail.com">lucierans@gmail.com</a></p>
+      <form id="contact-form" action="https://formspree.io/f/mbggdrqn" method="POST">
+        <input type="hidden" name="type" value="Contactbericht">
+        <div class="field"><label for="contact-name">Je naam *</label><input id="contact-name" name="naam" required></div>
+        <div class="field"><label for="contact-email">Je e-mailadres *</label><input id="contact-email" name="email" type="email" required></div>
+        <div class="field"><label for="contact-message">Je bericht *</label><textarea id="contact-message" name="bericht" rows="4" required></textarea></div>
+        <button type="submit" class="button primary">Bericht versturen</button>
+        <div id="contact-status" class="status-message" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>Biscuit Lucie ♡</strong>
+  <p>Goût d’amour – Een koekje vol liefde.</p>
+  <a href="#home">Terug naar boven ↑</a>
+</footer>
+
+<script>
+  const flavours = [
+    { name: "Classic Chocolate Chip", note: "De klassieker met chocolade" },
+    { name: "M&M Cookie", note: "Vrolijk en kleurrijk" },
+    { name: "Speculoos Madness", note: "Voor speculoosfans" },
+    { name: "Oreo Crunch", note: "Met stukjes Oreo" },
+    { name: "Red Velvet", note: "Seizoensspecial" }
+  ];
+  const prices = { 5: 3.50, 10: 7, 20: 13 };
+  let selection = Array(flavours.length).fill(0);
+  let cart = [];
+  const $ = id => document.getElementById(id);
+  const money = value => value.toLocaleString("nl-BE", { style: "currency", currency: "EUR" });
+  function requiredCount() { return Number($("box-size").value); }
+  function selectedCount() { return selection.reduce((sum, value) => sum + value, 0); }
+
+  function renderFlavours() {
+    const list = $("flavour-list");
+    list.innerHTML = "";
+    flavours.forEach((flavour, index) => {
+      const row = document.createElement("div");
+      row.className = "flavour-row";
+      const details = document.createElement("div");
+      const name = document.createElement("span");
+      name.className = "flavour-name";
+      name.textContent = flavour.name;
+      const note = document.createElement("span");
+      note.className = "flavour-note";
+      note.textContent = flavour.note;
+      details.append(name, note);
+      const counter = document.createElement("div");
+      counter.className = "counter";
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      minus.disabled = selection[index] === 0;
+      minus.setAttribute("aria-label", "Minder " + flavour.name);
+      minus.addEventListener("click", () => {
+        if (selection[index] > 0) { selection[index]--; updateBuilder(); }
+      });
+      const number = document.createElement("span");
+      number.textContent = selection[index];
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.disabled = selectedCount() >= requiredCount();
+      plus.setAttribute("aria-label", "Meer " + flavour.name);
+      plus.addEventListener("click", () => {
+        if (selectedCount() < requiredCount()) { selection[index]++; updateBuilder(); }
+      });
+      counter.append(minus, number, plus);
+      row.append(details, counter);
+      list.appendChild(row);
+    });
+  }
+
+  function updateBuilder() {
+    const count = selectedCount();
+    const required = requiredCount();
+    const remaining = required - count;
+    $("chosen-count").textContent = `${count} / ${required}`;
+    $("cookie-progress").textContent = `Je hebt ${count} van de ${required} koekjes gekozen.`;
+    $("progress-bar").style.width = `${count / required * 100}%`;
+    $("box-price").textContent = money(prices[required]);
+    $("add-box").disabled = count !== required;
+    $("selection-message").textContent = remaining > 0 ? `Kies nog ${remaining} koekje${remaining === 1 ? "" : "s"}.` : "Je box is helemaal gevuld! ♡";
+    renderFlavours();
+  }
+  function resetBuilder() { selection = Array(flavours.length).fill(0); updateBuilder(); }
+  $("box-size").addEventListener("change", resetBuilder);
+  $("reset-box").addEventListener("click", resetBuilder);
+
+  function renderCart() {
+    const items = $("cart-items");
+    items.innerHTML = "";
+    if (cart.length === 0) items.innerHTML = '<p class="small">Je winkelmandje is nog leeg.</p>';
+    cart.forEach((box, index) => {
+      const item = document.createElement("div");
+      item.className = "summary-line";
+      const description = document.createElement("span");
+      description.textContent = `${box.size} koekjes: ${box.description}`;
+      const right = document.createElement("div");
+      right.style.textAlign = "right";
+      const price = document.createElement("strong");
+      price.textContent = money(box.price);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button secondary";
+      remove.textContent = "Verwijder";
+      remove.style.padding = "5px 10px";
+      remove.addEventListener("click", () => { cart.splice(index, 1); renderCart(); });
+      right.append(price, document.createElement("br"), remove);
+      item.append(description, right);
+      items.appendChild(item);
+    });
+    const total = cart.reduce((sum, box) => sum + box.price, 0);
+    $("cart-total").textContent = money(total);
+    $("order-details").value = cart.map((box, index) => `Box ${index + 1} (${box.size} koekjes): ${box.description} — ${money(box.price)}`).join("\n");
+    $("order-total").value = money(total);
+  }
+
+  $("add-box").addEventListener("click", () => {
+    if (selectedCount() !== requiredCount()) return;
+    const description = flavours.map((flavour, index) => selection[index] ? `${selection[index]}x ${flavour.name}` : null).filter(Boolean).join(", ");
+    cart.push({ size: requiredCount(), price: prices[requiredCount()], description });
+    renderCart();
+    resetBuilder();
+    $("cart-area").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  async function sendForm(form, status, successText) {
+    status.className = "status-message";
+    status.style.display = "none";
+    try {
+      const response = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } });
+      if (!response.ok) throw new Error("Verzenden is niet gelukt.");
+      status.textContent = successText;
+      status.className = "status-message success";
+      status.style.display = "block";
+      form.reset();
+      return true;
+    } catch (error) {
+      status.textContent = "Verzenden is niet gelukt. Probeer het later opnieuw.";
+      status.className = "status-message error";
+      status.style.display = "block";
+      return false;
+    }
+  }
+
+  $("order-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = $("order-status");
+    if (cart.length === 0) {
+      status.textContent = "Voeg eerst minstens één koekjesbox toe.";
+      status.className = "status-message error";
+      status.style.display = "block";
+      return;
+    }
+    const button = $("submit-order");
+    button.disabled = true;
+    button.textContent = "Bezig met versturen...";
+    const success = await sendForm(event.currentTarget, status, "Bedankt voor je bestelling! Je bestelling is verstuurd. ♡");
+    if (success) { cart = []; renderCart(); resetBuilder(); }
+    button.disabled = false;
+    button.textContent = "Bestelling versturen ♡";
+  });
+
+  $("contact-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    button.disabled = true;
+    await sendForm(event.currentTarget, $("contact-status"), "Bedankt voor je bericht! ♡");
+    button.disabled = false;
+  });
+
+  updateBuilder();
+  renderCart();
+</script>
+</body>
+</html>
